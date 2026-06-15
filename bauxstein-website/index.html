@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>bauXstein GmbH · Naturstein-Kollektion</title>
+<meta name="description" content="bauXstein GmbH – Naturstein. Perfektion seit Generationen. Schweizer und europäische Natursteine, Granit und Schiefer mit Oberflächen und Preisen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15110D; --ink2:#3A352F; --muted:#8A8276; --gold:#C9A14A; --gold-d:#A9842F;
+    --bg:#ffffff; --soft:#F7F5F1; --soft2:#EFEBE4; --line:#E8E2D9; --shadow:0 10px 30px rgba(20,16,12,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{max-width:100%;overflow-x:hidden}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.mont{font-family:'Montserrat',system-ui,Arial,sans-serif}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;width:100%}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(160%) blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+  .nav img{height:38px;width:auto}
+  .nav nav{display:flex;gap:28px}
+  .nav nav a{font-size:13.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);transition:color .2s;white-space:nowrap}
+  .nav nav a:hover{color:var(--gold-d)}
+  @media(max-width:720px){.nav nav{display:none}.nav img{height:30px}}
+
+  /* Hero */
+  .hero{padding:70px 0 50px;text-align:center;border-bottom:1px solid var(--line)}
+  .hero img.logo{height:108px;width:auto;margin:0 auto 24px;max-width:90%}
+  .hero h1{font-size:clamp(28px,5vw,52px);font-weight:800;letter-spacing:-.01em;line-height:1.08;overflow-wrap:break-word}
+  .hero p.sub{max-width:640px;margin:18px auto 0;color:var(--ink2);font-size:17px}
+  .kicker{font-size:12.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-d);margin-bottom:14px}
+  .heroimgs{display:flex;gap:10px;justify-content:center;margin-top:38px;flex-wrap:wrap}
+  .heroimgs img{width:112px;height:112px;object-fit:cover;border-radius:10px;box-shadow:var(--shadow)}
+  @media(max-width:720px){.hero img.logo{height:64px}.heroimgs img{width:84px;height:84px}}
+
+  /* Section */
+  section{padding:56px 0}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+  .sec-letter{font-family:'Montserrat';font-weight:800;font-size:38px;color:var(--soft2);line-height:1}
+  .sec-title{font-size:25px;font-weight:700}
+  .sec-intro{color:var(--muted);max-width:760px;margin:6px 0 32px;font-size:15px}
+
+  /* Stone card */
+  .card{display:grid;grid-template-columns:1fr 1.05fr;gap:34px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:24px;box-shadow:var(--shadow)}
+  .card>*{min-width:0}
+  .gallery .main{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;background:var(--soft)}
+  .thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .thumb{cursor:pointer;text-align:center;width:78px}
+  .thumb img{width:78px;height:78px;object-fit:cover;border-radius:8px;border:2px solid transparent;transition:border-color .15s}
+  .thumb.active img{border-color:var(--gold)}
+  .thumb .lb{display:block;font-size:9.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin-top:4px;line-height:1.2}
+  .thumb .tp{display:block;font-size:10px;font-weight:600;color:var(--ink2);margin-top:1px}
+  .content .cat{font-size:11.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-d)}
+  .content h3{font-size:26px;font-weight:700;margin:4px 0 2px}
+  .content .origin{color:var(--muted);font-size:14px;margin-bottom:12px}
+  .content .desc{font-size:14.5px;color:var(--ink2);margin-bottom:16px}
+  .specs{border-top:1px solid var(--line);padding-top:14px;margin-bottom:16px}
+  .specs .row{display:grid;grid-template-columns:130px 1fr;gap:10px;font-size:13.5px;padding:3px 0}
+  .specs .row b{font-weight:600;color:var(--ink)}
+  .specs .row span{color:var(--ink2);overflow-wrap:break-word}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+  .chip{font-size:11.5px;background:var(--soft);border:1px solid var(--line);color:var(--ink2);padding:4px 11px;border-radius:999px}
+  .price{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--ink);color:#fff;border-radius:12px;padding:12px 20px}
+  .price .lab{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#C9C2B6}
+  .price .fin{display:block;font-size:13px;color:#fff;font-weight:600;margin-top:1px}
+  .price .val{font-family:'Montserrat';font-weight:700;font-size:18px;color:#fff;white-space:nowrap}
+  .price .val .g{color:var(--gold)}
+  .price .val .pa{color:#C9C2B6;font-weight:600;font-size:14px}
+  @media(max-width:820px){.card{grid-template-columns:1fr;gap:18px}}
+
+  /* Oberflaechen table */
+  .surf{background:var(--soft)}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;box-shadow:var(--shadow)}
+  table.surf-t{width:100%;border-collapse:collapse;font-size:14px;background:#fff;min-width:560px}
+  table.surf-t th{background:var(--ink);color:#fff;text-align:left;font-family:'Montserrat';font-weight:600;font-size:13px;padding:13px 16px}
+  table.surf-t td{padding:11px 16px;border-bottom:1px solid var(--line)}
+  table.surf-t tr:nth-child(even) td{background:#FBFAF8}
+  table.surf-t .it{color:var(--gold-d);font-style:italic}
+  table.surf-t .de{font-weight:600}
+
+  /* Footer */
+  footer{background:var(--ink);color:#D9D3C8;padding:46px 0 28px}
+  footer .grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+  footer h4{font-family:'Montserrat';color:#fff;font-size:16px;margin-bottom:8px}
+  footer .gold{color:var(--gold)}
+  footer .small{font-size:13px;color:#A89F90;margin-top:26px;border-top:1px solid #2C2620;padding-top:18px}
+
+  /* Host area */
+  .host{background:var(--soft2);padding:46px 0}
+  .host .lockcard{max-width:560px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:var(--shadow);text-align:center}
+  .host h2{font-size:22px;font-weight:700;margin-bottom:4px}
+  .host p.h{color:var(--muted);font-size:14px;margin-bottom:18px}
+  .host input[type=password]{width:100%;max-width:260px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px;text-align:center}
+  .btn{display:inline-block;cursor:pointer;border:none;border-radius:10px;padding:11px 22px;font-family:'Montserrat';font-weight:600;font-size:14px}
+  .btn-gold{background:var(--gold);color:#1c1407}
+  .btn-gold:hover{background:var(--gold-d);color:#fff}
+  .btn-ink{background:var(--ink);color:#fff}
+  .btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink2)}
+  .err{color:#B23B2E;font-size:13px;margin-top:10px;min-height:18px}
+  #editor{display:none}
+  .ed-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+  .ed-stone{margin-bottom:24px}
+  .ed-stone-h{font-family:'Montserrat';font-weight:700;font-size:16px;margin-bottom:11px;display:flex;align-items:center;gap:9px}
+  .ed-stone-h .ec{display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;background:var(--gold);color:#1c1407;border-radius:6px;font-size:12px;flex:0 0 auto}
+  .ed-finrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .ed-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center;min-width:0}
+  .ed-item img{width:58px;height:58px;object-fit:cover;border-radius:9px;flex:0 0 auto}
+  .ed-item .meta{flex:1;min-width:0}
+  .ed-item .nm{font-weight:600;font-size:14px;line-height:1.2}
+  .ed-item .cs{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:1px}
+  .ed-input{display:flex;align-items:center;gap:6px;margin-top:8px}
+  .ed-input span{font-size:12px;color:var(--muted)}
+  .ed-input input{width:90px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font-size:14px;min-width:0}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:99}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .note{font-size:12.5px;color:var(--muted);margin-top:14px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top"><img src="images/logo.png" alt="bauXstein GmbH"></a>
+    <nav>
+      <a href="#kollektion">Kollektion</a>
+      <a href="#oberflaechen">Oberflächen</a>
+      <a href="#kontakt">Kontakt</a>
+      <a href="#host">Host</a>
+    </nav>
+  </div>
+</header>
+
+<a id="top"></a>
+<div class="hero">
+  <div class="wrap">
+    <img class="logo" src="images/logo.png" alt="bauXstein GmbH – Naturstein. Perfektion seit Generationen.">
+    <div class="kicker">Musterübersicht &amp; Preise</div>
+    <h1>Die Naturstein&shy;kollektion</h1>
+    <p class="sub">Schweizer und europäische Natursteine, Granit und Schiefer – sorgfältig ausgewählt, in verschiedenen Oberflächen. Naturstein. Perfektion seit Generationen.</p>
+    <div class="heroimgs" id="heroimgs"></div>
+  </div>
+</div>
+
+<main id="kollektion" class="wrap"></main>
+
+<section id="oberflaechen" class="surf">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-letter">E</span><h2 class="sec-title">Oberflächenbearbeitungen</h2></div>
+    <p class="sec-intro">Die Oberflächenbearbeitung beeinflusst Optik, Haptik, Rutschsicherheit und Pflegeaufwand erheblich.</p>
+    <div class="table-scroll">
+      <table class="surf-t">
+        <thead><tr><th>Deutsch</th><th>Italienisch</th><th>Beschreibung</th><th>Rutschsicherheit</th></tr></thead>
+        <tbody id="surfbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer id="kontakt">
+  <div class="wrap grid">
+    <div>
+      <h4>bau<span class="gold">X</span>stein GmbH</h4>
+      <div>Mühlestrasse 29 · 8803 Rüschlikon</div>
+      <div>Naturstein · Bodenbeläge · Terrassen</div>
+    </div>
+    <div>
+      <h4>Kollektion</h4>
+      <div>Schweizer &amp; europäische Natursteine</div>
+      <div>Granit · Schiefer</div>
+    </div>
+    <div>
+      <h4>Naturprodukt</h4>
+      <div style="max-width:280px;font-size:13px;color:#A89F90">Farbe, Maserung und Struktur variieren von Platte zu Platte – das macht jedes Stück einzigartig.</div>
+    </div>
+  </div>
+  <div class="wrap small">© <span id="yr"></span> bauXstein GmbH · Naturstein. Perfektion seit Generationen.</div>
+</footer>
+
+<section id="host" class="host">
+  <div class="wrap">
+    <div id="lock" class="lockcard">
+      <h2>🔒 Host-Bereich</h2>
+      <p class="h">Geschützter Bereich zum Ändern der Katalogpreise.</p>
+      <input type="password" id="pw" placeholder="Passwort" autocomplete="off">
+      <div style="margin-top:14px"><button class="btn btn-ink" id="loginBtn">Anmelden</button></div>
+      <div class="err" id="loginErr"></div>
+    </div>
+
+    <div id="editor">
+      <div class="ed-bar">
+        <div>
+          <h2 style="font-size:22px;font-weight:700">Preise bearbeiten</h2>
+          <div style="color:var(--muted);font-size:13px">Pro Oberfläche ein eigener Preis (CHF / m²). Leer = «Preis auf Anfrage».</div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-gold" id="saveBtn">Speichern</button>
+          <button class="btn btn-ghost" id="exportBtn">prices.json exportieren</button>
+          <button class="btn btn-ghost" id="resetBtn">Zurücksetzen</button>
+          <button class="btn btn-ghost" id="logoutBtn">Abmelden</button>
+        </div>
+      </div>
+      <div id="edgrid"></div>
+      <p class="note">Hinweis: Mit «Speichern» werden die Preise sofort auf dieser Seite (in diesem Browser) angezeigt. Damit alle Besucher die neuen Preise sehen, «prices.json exportieren» und die Datei im Projekt ersetzen, dann neu deployen (siehe README).</p>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- Stein-Daten ---------- */
+const STONES = [
+ {id:"soglio",cat:"A",catName:"Schweizer Naturstein",name:"Soglio Quarzit",origin:"Bergell (Val Bregaglia), Graubünden",
+  desc:"Grünlich-grauer Quarzit aus dem Bergell mit feinen Glimmerlagen. Hohe Druckfestigkeit, geringe Wasseraufnahme und ausgezeichnete Frostbeständigkeit.",
+  material:"Quarzit aus dem Bergell (CH)",farbe:"Grünlich-grau mit feiner Maserung",
+  einsatz:"Terrassen, Böden, Treppen, Wandverkleidungen",rutsch:"Gering bis sehr gut (je nach Oberfläche)",
+  finishes:["Pallinato","Spazzolato","Fiammato","Fiammato + Spazzolato","Satiniert","Poliert"]},
+ {id:"andeer",cat:"A",catName:"Schweizer Naturstein",name:"Andeer Gneis",origin:"Schams (Schams-Tal), Graubünden",
+  desc:"Traditionsreicher Schweizer Gneis, seit dem 19. Jahrhundert abgebaut. Feine bis mittelkörnige Struktur, heller grünlich-grauer Grundton, sehr witterungsbeständig.",
+  material:"Gneis aus Andeer, GR (CH)",farbe:"Helles Grünlich-grau mit feinen Sprenkeln",
+  einsatz:"Innenböden, Wandverkleidungen, Küchenarbeitsplatten",rutsch:"Mässig (im trockenen Zustand)",
+  finishes:["Satiniert"]},
+ {id:"valser",cat:"A",catName:"Schweizer Naturstein",name:"Valser Quarzit",origin:"Vals (Valsertal), Graubünden",
+  desc:"Bekannt durch die Therme Vals von Peter Zumthor. Fein gebänderte Struktur in Grau- und Grüntönen, hohe Härte und Frostbeständigkeit.",
+  material:"Quarzit aus Vals, GR (CH)",farbe:"Grau bis grünlich-grau, feine Bänderung",
+  einsatz:"Innenböden, Bäder, Wellnessbereiche, Wandverkleidungen",rutsch:"Gut",
+  finishes:["Satiniert","Geschliffen"]},
+ {id:"onsernone",cat:"A",catName:"Schweizer Naturstein",name:"Onsernone Gneis",origin:"Valle Onsernone, Tessin",
+  desc:"Fein- bis mittelkörniger Gneis mit hohem Glimmeranteil, der im Licht sanft schimmert. Helles Grün-Grau mit feinen dunkleren Sprenkeln.",
+  material:"Gneis aus dem Onsernone-Tal, TI (CH)",farbe:"Helles Grün-Grau mit feinen Sprenkeln",
+  einsatz:"Innenböden, Treppen, Wandverkleidungen",rutsch:"Gut",
+  finishes:["Geschliffen"]},
+ {id:"calanca",cat:"A",catName:"Schweizer Naturstein",name:"Calanca Gneis",origin:"Val Calanca, Graubünden",
+  desc:"Typischer alpiner Gneis mit ausgeprägter Schichtung und hohem Glimmeranteil. Grau bis silbergrauer Grundton, ausserordentlich hart und witterungsfest.",
+  material:"Gneis aus dem Calancatal, GR (CH)",farbe:"Silbergrau bis mittelgrau, feine Bänderung",
+  einsatz:"Böden, Treppen, Terrassen, Fassaden",rutsch:"Gut bis sehr gut (je nach Oberfläche)",
+  finishes:["Geschliffen","Kugelgestrahlt"]},
+ {id:"luserna",cat:"B",catName:"Europäischer Naturstein",name:"Pietra di Luserna",origin:"Piemont, Italien",
+  desc:"Feinkörniger Gneis aus dem Piemont – einer der widerstandsfähigsten Natursteine Europas. Deutliche Schichtung, hoher Glimmeranteil, grünlich bis rötliche Töne.",
+  material:"Gneis aus dem Piemont (IT)",farbe:"Warmes Rot-Beige bis Beige-Braun mit Adern",
+  einsatz:"Terrassen, Gartenwege, Eingänge, Fassaden",rutsch:"Sehr hoch (auch bei Nässe)",
+  finishes:["Rot geflammt","Geflammt (warm)"]},
+ {id:"jura",cat:"B",catName:"Europäischer Naturstein",name:"Jura Kalkstein",origin:"Fränkischer Jura, Bayern (DE)",
+  desc:"Klassischer jurassischer Kalkstein mit sichtbaren Fossilien wie Ammoniten und Brachiopoden. Erhältlich in den Farbvarianten Beige (gelblich) und Graublau.",
+  material:"Kalkstein aus dem Fränkischen Jura (DE)",farbe:"Beige/Cremegelb bis Graublau, mit Fossilien",
+  einsatz:"Wohnböden, Eingangshallen, Wandverkleidungen, Bäder",rutsch:"Mässig bis gut",
+  pflege:"Imprägnierung empfohlen; säurehaltige Reiniger vermeiden",
+  finishes:["Beige satiniert","Graublau gebürstet"]},
+ {id:"tauern",cat:"B",catName:"Europäischer Naturstein",name:"Lauster Tauerngrün",origin:"Tauern-Gebiet, Österreich",
+  desc:"Serpentinit aus dem Tauern-Gebiet, traditionell von Lauster Steinbau verarbeitet. Tief dunkelgrüner Grundton mit markanter, hell- bis weissgrüner Aderung.",
+  material:"Serpentinit aus dem Tauern-Gebiet (AT)",farbe:"Dunkelgrün bis Schwarzgrün, weiss-grüne Aderung",
+  einsatz:"Wandverkleidungen, Arbeitsplatten, Böden, Bäder",rutsch:"Gering (poliert) bis mässig (geschliffen)",
+  pflege:"Imprägnierung empfohlen; säurehaltige Reiniger vermeiden",
+  finishes:["Poliert","Geschliffen C120"]},
+ {id:"american",cat:"C",catName:"Granit",name:"American Black",origin:"Granit / Hartgestein",
+  desc:"Dichtes, tiefschwarzes bis anthrazitfarbenes Hartgestein mit feiner Körnung. Äusserst robust, frost- und tausalzbeständig, in mehreren Oberflächen erhältlich.",
+  material:"Granit / Hartgestein",farbe:"Tiefschwarz bis Anthrazit mit feiner Sprenkelung",
+  einsatz:"Terrassen, Eingänge, Treppen, Bäder, Aussenböden",rutsch:"Sehr gut",
+  finishes:["Waterjet","Sabbiato"]},
+ {id:"neroassoluto",cat:"C",catName:"Granit",name:"Nero Assoluto",origin:"Granit / Gabbro",
+  desc:"Einer der bekanntesten schwarzen Granite (geologisch ein Gabbro). Tiefschwarze, nahezu homogene Farbe mit sehr feiner Körnung – poliert besonders edel.",
+  material:"Granit / Gabbro (Nero Assoluto)",farbe:"Tiefschwarz, sehr homogen",
+  einsatz:"Arbeitsplatten, Wandverkleidungen, Böden innen, Tische",rutsch:"Gering (poliert)",
+  pflege:"Pflegeleicht, weitgehend säurebeständig; Hochglanz kratzempfindlich",
+  finishes:["Poliert"]},
+ {id:"nerozambia",cat:"C",catName:"Granit",name:"Nero Zambia",origin:"Granit, südliches Afrika",
+  desc:"Schwarzer Granit aus dem südlichen Afrika mit tiefer, satter Farbe. Die Leather-Finish-Variante wirkt warm und samtmatt bei reduziertem Glanz.",
+  material:"Granit (Nero Zambia)",farbe:"Tiefschwarz bis Anthrazit, samtmatt",
+  einsatz:"Arbeitsplatten, Wandverkleidungen, Innenräume",rutsch:"Gut",
+  pflege:"Pflegeleicht; gelegentliche Imprägnierung empfohlen",
+  finishes:["Leather (geledert)"]},
+ {id:"porto",cat:"D",catName:"Schiefer",name:"Porto Schiefer",origin:"Nordportugal",
+  desc:"Dichter, dunkelgrauer bis schwarzer Tonschiefer aus Nordportugal mit homogener Farbe, hoher Bruchfestigkeit und natürlicher Spaltfähigkeit.",
+  material:"Tonschiefer (PT)",farbe:"Anthrazit bis dunkelgrau, dezente Quarzeinschlüsse",
+  einsatz:"Böden innen/aussen, Wandverkleidungen, Dächer",rutsch:"Gut",
+  finishes:["Gespalten"]},
+ {id:"brasil",cat:"D",catName:"Schiefer",name:"Brasil Black",origin:"Brasilien",
+  desc:"Brasilianischer Schiefer mit tiefem, fast schwarzem Farbton und homogener Oberfläche. Die gespaltene Variante zeigt die natürliche Schichtungsstruktur.",
+  material:"Schiefer (BR)",farbe:"Tiefes Anthrazit bis Schwarz, sehr homogen",
+  einsatz:"Terrassen, Aussenbereiche, Böden, Wandverkleidungen",rutsch:"Sehr gut",
+  finishes:["Gespalten"]},
+];
+const SMAP=Object.fromEntries(STONES.map(s=>[s.id,s]));
+const CATS={A:"Schweizer Natursteine",B:"Europäische Natursteine",C:"Granit",D:"Schiefer"};
+const CAT_INTRO={
+ A:"Quarzite und Gneise aus den Schweizer Alpen – aussergewöhnlich hart, witterungsbeständig und mit charakteristischer grünlich-grauer Farbgebung.",
+ B:"Ausgewählte europäische Natursteine: der italienische Luserna-Stein, der bayerische Jura-Kalkstein und der österreichische Tauerngrün-Serpentinit.",
+ C:"Magmatische Tiefengesteine von höchster Härte und Witterungsbeständigkeit – nahezu unempfindlich gegenüber Säuren, Kratzern und Frost.",
+ D:"Metamorphes Gestein mit ausgeprägter Spaltbarkeit und unverwechselbarer, lebendiger Oberflächenstruktur.",
+};
+const SURFACES=[
+ ["Kugelgestrahlt","Pallinato","Mit Stahlkugeln gestrahlt; gleichmässig raue, griffige Struktur.","Sehr gut"],
+ ["Gebürstet","Spazzolato","Mehrfaches Bürsten; samtig-glatte Oberfläche mit sichtbarer Maserung.","Gut"],
+ ["Geflammt","Fiammato","Behandlung mit offener Flamme; raue, naturnahe Struktur.","Sehr gut"],
+ ["Geflammt + Gebürstet","F-Spazz","Flammen mit nachgelagertem Bürsten; reduzierte Rauheit.","Sehr gut"],
+ ["Satiniert","Satinato","Feiner Seidenmattschliff; leicht schimmernd, nicht spiegelnd.","Mässig"],
+ ["Poliert","Lucidato","Hochglanzschliff; Farben und Maserung treten intensiv hervor.","Gering"],
+ ["Geschliffen","Levigato","Mehrstufiger Schliff; matte, gleichmässige Oberfläche.","Mässig"],
+ ["Gespalten","Spaccato","Natürliche Spaltfläche entlang der Schichtung.","Gut"],
+ ["Sandgestrahlt","Sabbiato","Feinraue, blendfreie Mattoberfläche.","Sehr gut"],
+ ["Wasserstrahl","Waterjet","Satinierte, leicht aufgeraute Oberfläche.","Sehr gut"],
+ ["Geledert","Leather","Strukturierte, warm-samtmatte Oberfläche.","Gut"],
+];
+
+const DEFAULT_PRICES={};STONES.forEach(s=>s.finishes.forEach((f,i)=>DEFAULT_PRICES[`${s.id}-${i}`]=""));
+let prices={...DEFAULT_PRICES};
+const active={};STONES.forEach(s=>active[s.id]=0);
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const img=(id,i)=>`images/${id}-${i}.jpg`;
+const rawP=(id,i)=>(prices[`${id}-${i}`]||"").toString().trim();
+const badgeVal=(id,i)=>{const v=rawP(id,i);return v?`<span class="g">ab CHF ${esc(v)}</span> / m²`:`<span class="pa">Preis auf Anfrage</span>`;};
+const thumbPrice=(id,i)=>{const v=rawP(id,i);return v?`CHF ${esc(v)}`:`auf Anfrage`;};
+
+/* ---------- Render öffentliche Seite ---------- */
+function renderCards(){
+  const main=document.getElementById("kollektion");
+  let html="";
+  ["A","B","C","D"].forEach(c=>{
+    html+=`<section><div class="sec-head"><span class="sec-letter">${c}</span><h2 class="sec-title">${CATS[c]}</h2></div>
+      <p class="sec-intro">${CAT_INTRO[c]}</p>`;
+    STONES.filter(s=>s.cat===c).forEach(s=>{
+      const a=active[s.id]||0;
+      const thumbs=s.finishes.map((f,i)=>`<div class="thumb${i===a?' active':''}" onclick="swap('${s.id}',${i},this)">
+          <img src="${img(s.id,i)}" alt="${esc(s.name)} ${esc(f)}"><span class="lb">${esc(f)}</span><span class="tp">${thumbPrice(s.id,i)}</span></div>`).join("");
+      const chips=s.finishes.map(f=>`<span class="chip">${esc(f)}</span>`).join("");
+      const pflege=s.pflege?`<div class="row"><b>Pflege</b><span>${esc(s.pflege)}</span></div>`:"";
+      html+=`<div class="card" id="card-${s.id}">
+        <div class="gallery">
+          <img class="main" id="main-${s.id}" src="${img(s.id,a)}" alt="${esc(s.name)}">
+          <div class="thumbs">${thumbs}</div>
+        </div>
+        <div class="content">
+          <div class="cat">${s.cat} · ${esc(s.catName)}</div>
+          <h3>${esc(s.name)}</h3>
+          <div class="origin">${esc(s.origin)}</div>
+          <div class="desc">${esc(s.desc)}</div>
+          <div class="specs">
+            <div class="row"><b>Material</b><span>${esc(s.material)}</span></div>
+            <div class="row"><b>Farbe</b><span>${esc(s.farbe)}</span></div>
+            <div class="row"><b>Einsatzbereich</b><span>${esc(s.einsatz)}</span></div>
+            <div class="row"><b>Rutschhemmung</b><span>${esc(s.rutsch)}</span></div>
+            ${pflege}
+          </div>
+          <div class="chips">${chips}</div>
+          <div class="price">
+            <div><span class="lab">Katalogpreis</span><span class="fin" id="fin-${s.id}">${esc(s.finishes[a])}</span></div>
+            <span class="val" id="price-${s.id}">${badgeVal(s.id,a)}</span>
+          </div>
+        </div>
+      </div>`;
+    });
+    html+=`</section>`;
+  });
+  main.innerHTML=html;
+}
+function swap(id,i,el){
+  active[id]=i;
+  document.getElementById("main-"+id).src=img(id,i);
+  el.parentNode.querySelectorAll(".thumb").forEach(t=>t.classList.remove("active"));
+  el.classList.add("active");
+  document.getElementById("fin-"+id).textContent=SMAP[id].finishes[i];
+  document.getElementById("price-"+id).innerHTML=badgeVal(id,i);
+}
+function renderHero(){
+  const ids=["soglio","jura","tauern","american","brasil","valser"];
+  document.getElementById("heroimgs").innerHTML=ids.map(id=>`<img src="${img(id,0)}" alt="">`).join("");
+}
+function renderSurfaces(){
+  document.getElementById("surfbody").innerHTML=SURFACES.map(r=>
+    `<tr><td class="de">${r[0]}</td><td class="it">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("");
+}
+
+/* ---------- Host / Editor ---------- */
+const PW="gb2023";
+function buildEditor(){
+  document.getElementById("edgrid").innerHTML=STONES.map(s=>
+    `<div class="ed-stone">
+      <div class="ed-stone-h"><span class="ec">${s.cat}</span> ${esc(s.name)}</div>
+      <div class="ed-finrow">
+        ${s.finishes.map((f,i)=>`<div class="ed-item">
+          <img src="${img(s.id,i)}" alt="${esc(s.name)} ${esc(f)}">
+          <div class="meta">
+            <div class="nm">${esc(f)}</div>
+            <div class="cs">${esc(s.name)}</div>
+            <div class="ed-input"><span>CHF</span><input type="text" inputmode="decimal" id="in-${s.id}-${i}" value="${esc(rawP(s.id,i))}" placeholder="–"><span>/ m²</span></div>
+          </div>
+        </div>`).join("")}
+      </div>
+    </div>`).join("");
+}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200);}
+function doLogin(){
+  const v=document.getElementById("pw").value;
+  if(v===PW){document.getElementById("lock").style.display="none";document.getElementById("editor").style.display="block";buildEditor();document.getElementById("editor").scrollIntoView({behavior:"smooth"});}
+  else{document.getElementById("loginErr").textContent="Falsches Passwort.";}
+}
+function collect(){STONES.forEach(s=>s.finishes.forEach((f,i)=>{const el=document.getElementById(`in-${s.id}-${i}`);if(el)prices[`${s.id}-${i}`]=el.value.trim();}));}
+function doSave(){
+  collect();
+  try{localStorage.setItem("bx_prices",JSON.stringify(prices));}catch(e){}
+  renderCards();toast("Preise gespeichert ✓");
+}
+function doExport(){
+  collect();
+  const out={};STONES.forEach(s=>s.finishes.forEach((f,i)=>out[`${s.id}-${i}`]=rawP(s.id,i)));
+  const blob=new Blob([JSON.stringify(out,null,2)+"\n"],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="prices.json";a.click();
+  toast("prices.json heruntergeladen");
+}
+function doReset(){
+  try{localStorage.removeItem("bx_prices");}catch(e){}
+  loadPrices(true).then(()=>{buildEditor();renderCards();toast("Auf gespeicherte Werte zurückgesetzt");});
+}
+function doLogout(){document.getElementById("editor").style.display="none";document.getElementById("lock").style.display="block";document.getElementById("pw").value="";document.getElementById("loginErr").textContent="";}
+
+/* ---------- Laden ---------- */
+async function loadPrices(skipLocal){
+  let base={...DEFAULT_PRICES};
+  try{const r=await fetch("prices.json",{cache:"no-store"});if(r.ok){const j=await r.json();base={...base,...j};}}catch(e){}
+  if(!skipLocal){
+    try{const ls=JSON.parse(localStorage.getItem("bx_prices")||"null");if(ls)base={...base,...ls};}catch(e){}
+  }
+  prices=base;
+}
+(async function init(){
+  document.getElementById("yr").textContent=new Date().getFullYear();
+  renderHero();renderSurfaces();
+  await loadPrices(false);
+  renderCards();
+  document.getElementById("loginBtn").onclick=doLogin;
+  document.getElementById("pw").addEventListener("keydown",e=>{if(e.key==="Enter")doLogin();});
+  document.getElementById("saveBtn").onclick=doSave;
+  document.getElementById("exportBtn").onclick=doExport;
+  document.getElementById("resetBtn").onclick=doReset;
+  document.getElementById("logoutBtn").onclick=doLogout;
+})();
+</script>
+</body>
+</html>
